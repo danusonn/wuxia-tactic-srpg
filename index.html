@@ -8,7 +8,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="claude:search" content="เกมวางแผนแนวเทิร์นเบสแบบ Fire Emblem บนมือถือ มีหอคอย 100 ชั้น หน้า Lobby สำหรับเตรียมทีมและเสบียง ตายถาวร และบันทึกความคืบหน้า">
 <title>SRPG Tower</title>
-<link rel="stylesheet" href="css/main.css?v=1.1.1" />
+<link rel="stylesheet" href="css/main.css?v=1.2.0" />
 </head>
 <body>
 
@@ -29,13 +29,28 @@
 
 <!-- ===== หน้า Lobby ===== -->
 <div id="lobby" class="screen">
-  <div class="head"><span id="floorLbl"></span><span id="resLbl"></span></div>
+  <div id="lobbyHud">
+    <div class="hud-pill"><span id="floorLbl"></span></div>
+    <div class="hud-pill"><span id="resLbl"></span></div>
+    <div class="hud-pill"><span id="teamHpLbl"></span></div>
+  </div>
   <p id="lobbyMsg" class="msg"></p>
   <div id="lobbyArt">
-    <button class="hotspot" id="deployBtn" aria-label="กระดานไม้ เลือกด่าน" style="left:66%;top:26%;width:24%;height:12%"></button>
-    <button class="hotspot" id="armoryBtn" aria-label="บันได ไปคลังเก็บของ" style="left:53%;top:0%;width:19%;height:16%"></button>
-    <button class="hotspot" id="hsShop" aria-label="เคาน์เตอร์ ร้านค้าและเสบียง" style="left:6%;top:25%;width:39%;height:19%"></button>
-    <button class="hotspot" id="menuBtn" aria-label="ประตูออก กลับเมนู" style="left:39%;top:90%;width:22%;height:10%"></button>
+    <button class="hotspot" id="deployBtn" aria-label="กระดานไม้ เลือกด่าน" style="left:66%;top:26%;width:24%;height:12%"><span class="hs-tag">กระดานหอคอย</span></button>
+    <button class="hotspot" id="armoryBtn" aria-label="บันได ไปคลังเก็บของ" style="left:53%;top:0%;width:19%;height:16%"><span class="hs-tag">คลังยุทธภัณฑ์</span></button>
+    <button class="hotspot" id="hsShop" aria-label="เคาน์เตอร์ ร้านค้าและเสบียง" style="left:6%;top:25%;width:39%;height:19%"><span class="hs-tag">ร้านเสบียง</span></button>
+    <button class="hotspot" id="hsDoor" aria-label="ประตูออก กลับเมนู" style="left:39%;top:90%;width:22%;height:10%"></button>
+  </div>
+  <div id="lobbyDock">
+    <button id="quickDeployBtn" class="dock-primary">⚔️ ขึ้นหอคอย · ชั้น 1</button>
+    <div class="dock-row">
+      <button id="quickHealBtn" class="dock-btn">✚ รักษาทีม (1 เสบียง)</button>
+      <button id="quickShopBtn" class="dock-btn">🏪 ร้านเสบียง</button>
+    </div>
+    <div class="dock-row">
+      <button id="quickSectBtn" class="dock-btn dock-sub">🏯 สิบสำนักใหญ่</button>
+      <button id="quickMenuBtn" class="dock-btn dock-sub">🚪 หน้าเมนูหลัก</button>
+    </div>
   </div>
   <div id="navbar">
     <button class="nav-btn" id="navChar" aria-label="หน่วยทั้งหมด" style="left:2.75%"></button>
@@ -46,7 +61,6 @@
   </div>
   <div class="row">
     <button id="memBtn" class="ghost">อนุสรณ์</button>
-    <button id="menuBtn" class="ghost">กลับเมนู</button>
   </div>
   <h3>หน่วยทั้งหมด</h3>
   <div id="rosterList"></div>
@@ -85,6 +99,10 @@
   <div class="tabs"><button class="tab active" id="tabUse">ของใช้</button><button class="tab" id="tabBook">สมุดวิชา</button><button class="tab" id="tabKey">ของสำคัญ</button></div>
   
   <div class="grid" id="storeGrid"></div>
+  <div class="sub-nav">
+    <button type="button" class="sub-nav-btn" id="armoryToShopBtn">🏪 ร้านเสบียง</button>
+    <button type="button" class="sub-nav-btn ghost" id="armoryToLobbyBtn">🏮 กลับโรงเตี๊ยม</button>
+  </div>
 </div>
 <div id="shop" class="screen">
   <h2>ร้านค้าและเสบียง</h2>
@@ -93,8 +111,10 @@
   <button id="buyBtn" class="slot"><span class="icon">🎒</span><span class="nm">เสบียง</span><span class="pr">50 ทอง</span></button>
   <button id="healBtn" class="slot"><span class="icon">✚</span><span class="nm">รักษาทีม</span><span class="pr">ใช้ 1 เสบียง</span></button>
   </div>
-</div>
-  
+  <div class="sub-nav">
+    <button type="button" class="sub-nav-btn" id="shopToArmoryBtn">🎒 คลังของ</button>
+    <button type="button" class="sub-nav-btn ghost" id="shopToLobbyBtn">🏮 กลับโรงเตี๊ยม</button>
+  </div>
 </div>
 
 <!-- ===== หน้าสำนัก ===== -->
@@ -153,7 +173,7 @@
 </div>
 
 <!-- โหลดโมดูลย่อยตามลำดับการพึ่งพา (รองรับทั้งเปิดผ่าน file:// และ local server) -->
-<script src="js/data/constants.js?v=1.0.7"></script>
+<script src="js/data/constants.js?v=1.0.8"></script>
 <script src="js/core/sfx.js?v=2.0.0"></script>
 <script src="js/core/state.js?v=1.0.1"></script>
 <script src="js/core/sprite-reader.js?v=1.0.9"></script>
@@ -163,10 +183,10 @@
 <script src="js/battle/ai.js?v=1.0.1"></script>
 <script src="js/battle/render.js?v=1.0.4"></script>
 <script src="js/battle/levelup.js?v=1.0.2"></script>
-<script src="js/ui/menu-lobby.js?v=1.0.1"></script>
+<script src="js/ui/menu-lobby.js?v=1.0.2"></script>
 <script src="js/ui/battle-ui.js?v=1.0.1"></script>
 <script src="js/ui/shop-inventory.js?v=1.0.4"></script>
 <script src="js/ui/roster-detail.js?v=1.1.1"></script>
-<script src="js/main.js?v=1.0.4"></script>
+<script src="js/main.js?v=1.0.5"></script>
 </body>
 </html>

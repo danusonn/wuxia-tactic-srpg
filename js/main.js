@@ -23,7 +23,8 @@ document.querySelectorAll('#navbar button').forEach(b => {
 const showBase = show;
 show = function (id) {
   showBase(id);
-    document.body.classList.toggle('battle-on', id === 'battle');
+  document.body.classList.toggle('battle-on', id === 'battle');
+  document.body.classList.toggle('menu-on', id === 'menu');
   document.querySelectorAll('#navbar .nav-btn').forEach(b => b.classList.toggle('active', b.id === NAV_FOR[id]));
 };
 
@@ -40,4 +41,49 @@ Object.keys(TAB_KEYS).forEach(id => {
     renderStore(TAB_KEYS[id]);
   };
 });
+
+// --- ปุ่มสลับด่วนระหว่างหน้าร้านเสบียง คลังของ และโรงเตี๊ยม ---
+function ensureShopNav() {
+  const shop = document.getElementById('shop');
+  if (!shop || shop.querySelector('.sub-nav')) return;
+  const bar = document.createElement('div');
+  bar.className = 'sub-nav';
+  bar.innerHTML = '<button type="button" class="sub-nav-btn" id="shopToArmoryBtn">🎒 คลังของ</button><button type="button" class="sub-nav-btn ghost" id="shopToLobbyBtn">🏮 กลับโรงเตี๊ยม</button>';
+  shop.appendChild(bar);
+  document.getElementById('shopToArmoryBtn').onclick = () => {
+    if (typeof SFX !== 'undefined') SFX.menuOpen();
+    show('armory');
+    document.querySelectorAll('#armory .tab').forEach(t => t.classList.toggle('active', t.id === 'tabUse'));
+    if (typeof renderStore === 'function') renderStore('use');
+  };
+  document.getElementById('shopToLobbyBtn').onclick = () => {
+    if (typeof SFX !== 'undefined') SFX.cancel();
+    showLobby();
+  };
+}
+if (typeof renderShop === 'function') {
+  const renderShopBase = renderShop;
+  renderShop = function () {
+    renderShopBase();
+    ensureShopNav();
+  };
+}
+ensureShopNav();
+
+const armoryToShopBtn = document.getElementById('armoryToShopBtn');
+if (armoryToShopBtn) {
+  armoryToShopBtn.onclick = () => {
+    if (typeof SFX !== 'undefined') SFX.menuOpen();
+    show('shop');
+    if (typeof renderShop === 'function') renderShop();
+  };
+}
+const armoryToLobbyBtn = document.getElementById('armoryToLobbyBtn');
+if (armoryToLobbyBtn) {
+  armoryToLobbyBtn.onclick = () => {
+    if (typeof SFX !== 'undefined') SFX.cancel();
+    showLobby();
+  };
+}
+
 

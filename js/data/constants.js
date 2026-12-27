@@ -97,7 +97,7 @@ const BATTLE_ITEMS = [
 ];
 
 // --- แมปปุ่มเมนูนำทางหลัก (original lines 1414-1414) ---
-const NAV_FOR = { menu: 'navMenu', roster: 'navChar', sect: 'navDeploy', armory: 'navShop', memorial: 'navMem' };
+const NAV_FOR = { lobby: 'navMenu', roster: 'navChar', unitDetail: 'navChar', team: 'navDeploy', armory: 'navShop', shop: 'navShop', sect: 'navDeploy', memorial: 'navMem' };
 
 // --- แมปแท็บคลังไอเทม (original lines 1426-1426) ---
 const TAB_KEYS = { tabUse: 'use', tabBook: 'book', tabKey: 'key' };

@@ -7,6 +7,7 @@
 // ===== สลับหน้าจอ =====
 function show(id) {
   document.querySelectorAll('.screen').forEach(s => s.classList.toggle('on', s.id === id));
+  document.body.classList.toggle('menu-on', id === 'menu');
 }
 
 // ===== หน้าเมนู =====
@@ -41,9 +42,37 @@ function showLobby(msg = '') {
   show('lobby');
   document.getElementById('floorLbl').textContent = `ชั้น ${save.floor} / ${TOWER_TOP}`;
   document.getElementById('resLbl').textContent = `ทอง ${save.gold} · เสบียง ${save.supplies}`;
+  const total = save.roster.length;
+  const injured = save.roster.filter(r => {
+    const max = typeof effStats === 'function' ? effStats(r).hp : SPEC[r.cls].hp;
+    return r.hp < max;
+  }).length;
+  const hpLbl = document.getElementById('teamHpLbl');
+  if (hpLbl) {
+    hpLbl.textContent = total === 0 ? 'ไม่มีจอมยุทธ์' : injured === 0 ? `ทีมพร้อมรบ (${total}/${total})` : `บาดเจ็บ ${injured}/${total}`;
+  }
   document.getElementById('lobbyMsg').textContent = msg;
-  document.getElementById('healBtn').disabled = save.supplies < 1;
-  document.getElementById('buyBtn').disabled = save.gold < 50;
+
+  const qDeploy = document.getElementById('quickDeployBtn');
+  if (qDeploy) {
+    qDeploy.textContent = `⚔️ ขึ้นหอคอย · ชั้น ${save.floor}`;
+    qDeploy.disabled = total === 0;
+  }
+  const qHeal = document.getElementById('quickHealBtn');
+  if (qHeal) {
+    const canHeal = save.supplies >= 1 && injured > 0;
+    qHeal.disabled = !canHeal;
+    qHeal.textContent = save.supplies < 1
+      ? '✚ รักษาทีม (เสบียงหมด)'
+      : injured === 0
+        ? '✚ ทีม HP เต็มแล้ว'
+        : '✚ รักษาทีม (1 เสบียง)';
+  }
+
+  const healBtn = document.getElementById('healBtn');
+  if (healBtn) healBtn.disabled = save.supplies < 1;
+  const buyBtn = document.getElementById('buyBtn');
+  if (buyBtn) buyBtn.disabled = save.gold < 50;
 
   const list = document.getElementById('rosterList');
   list.innerHTML = '';
@@ -57,23 +86,42 @@ function showLobby(msg = '') {
   if (!save.roster.length) list.textContent = 'ไม่มีหน่วยเหลืออยู่';
 }
 
-document.getElementById('deployBtn').onclick = () => {
+function goDeploy() {
   if (!save.roster.length) { if (typeof SFX !== 'undefined') SFX.error(); return showLobby('ไม่มีหน่วยเหลือให้ลงรบ'); }
   if (typeof SFX !== 'undefined') SFX.menuOpen();
   showTeamSelect();
-};
+}
 
-document.getElementById('healBtn').onclick = () => {
-  if (save.supplies < 1) { if (typeof SFX !== 'undefined') SFX.error(); return; }
+function healTeamFromLobby() {
+  if (save.supplies < 1) { if (typeof SFX !== 'undefined') SFX.error(); return showLobby('เสบียงไม่พอ'); }
+  const injured = save.roster.some(r => r.hp < (typeof effStats === 'function' ? effStats(r).hp : SPEC[r.cls].hp));
+  if (!injured) { if (typeof SFX !== 'undefined') SFX.error(); return showLobby('พลังชีวิตทั้งทีมเต็มอยู่แล้ว'); }
   if (typeof SFX !== 'undefined') SFX.heal();
   save.supplies--;
   for (const r of save.roster) {
-    const max = SPEC[r.cls].hp;
+    const max = typeof effStats === 'function' ? effStats(r).hp : SPEC[r.cls].hp;
     r.hp = Math.min(max, r.hp + Math.ceil(max * 0.4));
   }
   persist();
   showLobby('ใช้เสบียงรักษาทั้งทีมแล้ว');
+}
+
+document.getElementById('deployBtn').onclick = goDeploy;
+document.getElementById('quickDeployBtn').onclick = goDeploy;
+document.getElementById('quickHealBtn').onclick = healTeamFromLobby;
+document.getElementById('quickShopBtn').onclick = () => {
+  if (typeof SFX !== 'undefined') SFX.menuOpen();
+  show('shop');
+  if (typeof renderShop === 'function') renderShop();
 };
+document.getElementById('quickSectBtn').onclick = () => {
+  if (typeof SFX !== 'undefined') SFX.menuOpen();
+  renderSect();
+  show('sect');
+};
+document.getElementById('quickMenuBtn').onclick = () => { if (typeof SFX !== 'undefined') SFX.cancel(); initMenu(); };
+
+document.getElementById('healBtn').onclick = healTeamFromLobby;
 
 document.getElementById('buyBtn').onclick = () => {
   if (save.gold < 50) { if (typeof SFX !== 'undefined') SFX.error(); return; }
@@ -84,10 +132,16 @@ document.getElementById('buyBtn').onclick = () => {
   showLobby('ซื้อเสบียงแล้ว 1 ชุด');
 };
 
-document.getElementById('armoryBtn').onclick = () => { if (typeof SFX !== 'undefined') SFX.error(); showLobby('คลังของยังไม่เปิดให้ใช้ในเวอร์ชันนี้'); };
+document.getElementById('armoryBtn').onclick = () => {
+  if (typeof SFX !== 'undefined') SFX.menuOpen();
+  show('armory');
+  document.querySelectorAll('#armory .tab').forEach(t => t.classList.toggle('active', t.id === 'tabUse'));
+  if (typeof renderStore === 'function') renderStore('use');
+};
 
 document.getElementById('memBtn').onclick = () => { if (typeof SFX !== 'undefined') SFX.menuOpen(); showMemorial(); };
-document.getElementById('menuBtn').onclick = () => initMenu();
+const hsDoor = document.getElementById('hsDoor');
+if (hsDoor) hsDoor.onclick = () => { if (typeof SFX !== 'undefined') SFX.cancel(); initMenu(); };
 
 // ===== หน้าสำนัก: แสดงข้อมูลสำนักทั้งหมด และสำนักที่ตัวละครสังกัด =====
 function renderSect() {
@@ -166,11 +220,11 @@ document.getElementById('memBack').onclick = () => { if (typeof SFX !== 'undefin
 document.getElementById('hsShop').onclick = () => { if (typeof SFX !== 'undefined') SFX.menuOpen(); show('shop'); };
 
 
-// ปุ่ม navbar: กดปุ่มจริงที่ซ่อนอยู่ในหน้า Lobby
-document.getElementById('navDeploy').onclick = () => { if (typeof SFX !== 'undefined') SFX.menuOpen(); renderSect(); show('sect'); };
+// ปุ่ม navbar
+document.getElementById('navDeploy').onclick = goDeploy;
 document.getElementById('navMenu').onclick = () => { if (typeof SFX !== 'undefined') SFX.cancel(); showLobby(); };
 document.getElementById('navShop').onclick = () => { if (typeof SFX !== 'undefined') SFX.menuOpen(); show('armory'); };
-document.getElementById('navMem').onclick = () => document.getElementById('memBtn').click();
+document.getElementById('navMem').onclick = () => { if (typeof SFX !== 'undefined') SFX.menuOpen(); showMemorial(); };
 document.getElementById('navChar').onclick = () => { if (typeof SFX !== 'undefined') SFX.menuOpen(); showRoster(); };
 document.getElementById('rosterBack').onclick = () => { if (typeof SFX !== 'undefined') SFX.cancel(); showLobby(); };
 
