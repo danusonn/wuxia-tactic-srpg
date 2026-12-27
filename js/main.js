@@ -10,7 +10,7 @@ if (!save.testBonus2) { save.gold += 10700; save.testBonus2 = true; }
 if (!save.testBook) { ['sword', 'blade', 'spear', 'fist', 'qinggong', 'internal'].forEach(id => setCount(id, getCount(id) + 1)); save.testBook = true; }
 if (!save.testPotion) { ['bandage', 'qi', 'wine', 'antidote', 'bone'].forEach(id => setCount(id, getCount(id) + 3)); save.testPotion = true; }
 persist();
-showLobby(`เล่นต่อจากชั้น ${save.floor}`);
+showLobby(`เล่นต่อจากด่านที่ ${save.floor}`);
 // navbar อยู่ระดับ body เพื่อให้ปรากฏทุกหน้า และไม่ทำงานระหว่างการรบหรือก่อนเริ่มเกม
 document.body.appendChild(document.getElementById('navbar'));
 document.querySelectorAll('#navbar button').forEach(b => {

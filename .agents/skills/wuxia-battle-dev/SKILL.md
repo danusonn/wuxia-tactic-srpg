@@ -1,6 +1,6 @@
 ---
 name: wuxia-battle-dev
-description: Stages & Battle Combat specialist for Wuxia Tactic SRPG. Use for tower maps, enemy spawning, Dijkstra movement, combat formulas, sect style triangle, enemy AI, Canvas rendering, level-up, and battle HUD.
+description: Stages & Battle Combat specialist for Wuxia Tactic SRPG. Use for map-node stage progression, enemy spawning, Dijkstra movement, combat formulas, sect style triangle, enemy AI, Canvas rendering, level-up, and battle HUD.
 ---
 
 # Wuxia Battle & Stages Agent Skill

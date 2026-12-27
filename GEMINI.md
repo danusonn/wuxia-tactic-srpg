@@ -1,7 +1,7 @@
-# Wuxia Tactic SRPG (SRPG Tower) — Project Rules
+# Wuxia Tactic SRPG — Project Rules
 
 ## Overview
-- **Genre**: Portrait Mobile Wuxia Tactical SRPG (GBA Fire Emblem-inspired), 100-floor tower, permadeath (memorial), no gacha.
+- **Genre**: Portrait Mobile Wuxia Tactical SRPG (GBA Fire Emblem-inspired), **node-based world map progression** (`#team` with `sprite_043.webp` map nodes: battle, boss, rest, treasure, event), permadeath (memorial), no gacha. (Note: legacy code/save still uses `save.floor` internally as the stage counter, but the game is NOT a tower—UI and gameplay must treat progression as stages/nodes along the Jianghu map.)
 - **Target Platform**: Mobile Portrait (`9:16`, `env(safe-area-inset-*)`, touch-first) — developed in vanilla HTML/CSS/JS and designed to be packaged as an Android **APK** (e.g., via Capacitor).
 - **Language**: All player-facing UI, names, descriptions, and comments are in **Thai**.
 

@@ -28,7 +28,7 @@ document.getElementById('continueBtn').onclick = () => {
   save = loadSave();
   if (!save) { if (typeof SFX !== 'undefined') SFX.error(); return initMenu('ไม่พบข้อมูลที่บันทึกไว้'); }
   if (typeof SFX !== 'undefined') SFX.confirm();
-  showLobby(`เล่นต่อจากชั้น ${save.floor}`);
+  showLobby(`เล่นต่อจากด่านที่ ${save.floor}`);
 };
 
 document.getElementById('howBtn').onclick = () => {
@@ -40,7 +40,7 @@ document.getElementById('howBtn').onclick = () => {
 // ===== หน้า Lobby =====
 function showLobby(msg = '') {
   show('lobby');
-  document.getElementById('floorLbl').textContent = `ชั้น ${save.floor} / ${TOWER_TOP}`;
+  document.getElementById('floorLbl').textContent = `ด่านที่ ${save.floor}`;
   document.getElementById('resLbl').textContent = `ทอง ${save.gold} · เสบียง ${save.supplies}`;
   const total = save.roster.length;
   const injured = save.roster.filter(r => {
@@ -55,7 +55,7 @@ function showLobby(msg = '') {
 
   const qDeploy = document.getElementById('quickDeployBtn');
   if (qDeploy) {
-    qDeploy.textContent = `⚔️ ขึ้นหอคอย · ชั้น ${save.floor}`;
+    qDeploy.textContent = `🗺️ ออกท่องยุทธภพ · ด่าน ${save.floor}`;
     qDeploy.disabled = total === 0;
   }
   const qHeal = document.getElementById('quickHealBtn');
