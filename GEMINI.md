@@ -30,4 +30,6 @@
 ## Specialized Agents
 - **`wuxia-lobby-ux`**: Owns UX/UI, mobile portrait ergonomics, Lobby, Roster, Unit Detail, Armory, Shop, Sect selection, Team prep, Memorial, and QoL features (`css/main.css`, `index.html`, `js/ui/menu-lobby.js`, `js/ui/shop-inventory.js`, `js/ui/roster-detail.js`, `js/core/state.js`, `js/main.js`).
 - **`wuxia-battle-dev`**: Owns tower stages, maps, enemy spawning, Dijkstra movement, combat formulas, `STYLE_BEATS`, enemy AI, Canvas rendering, level-ups, and battle HUD (`js/battle/*`, `js/ui/battle-ui.js`, `js/data/constants.js`, `js/core/sprite-reader.js`, `js/core/sfx.js`).
+- **`wuxia-ui-art`**: Owns strictly authentic Chinese Wuxia (จอมยุทธจีน) UX/UI artwork — backgrounds, buttons, frames, icons, sect seals, and optimized `.webp` assets in `assets/sprites/` matching the game's parchment/wood/GBA aesthetic.
+
 
