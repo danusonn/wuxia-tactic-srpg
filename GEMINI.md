@@ -26,3 +26,8 @@
 ## Verification
 - Run `node --check <file.js>` on modified JS files to catch syntax errors.
 - Serve locally with `python3 -m http.server 8000` and verify in a mobile portrait viewport with zero console errors.
+
+## Specialized Agents
+- **`wuxia-lobby-ux`**: Owns UX/UI, mobile portrait ergonomics, Lobby, Roster, Unit Detail, Armory, Shop, Sect selection, Team prep, Memorial, and QoL features (`css/main.css`, `index.html`, `js/ui/menu-lobby.js`, `js/ui/shop-inventory.js`, `js/ui/roster-detail.js`, `js/core/state.js`, `js/main.js`).
+- **`wuxia-battle-dev`**: Owns tower stages, maps, enemy spawning, Dijkstra movement, combat formulas, `STYLE_BEATS`, enemy AI, Canvas rendering, level-ups, and battle HUD (`js/battle/*`, `js/ui/battle-ui.js`, `js/data/constants.js`, `js/core/sprite-reader.js`, `js/core/sfx.js`).
+
