@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+  <meta http-equiv="Pragma" content="no-cache" />
+  <meta http-equiv="Expires" content="0" />
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="claude:search" content="เกมวางแผนแนวเทิร์นเบสแบบ Fire Emblem บนมือถือ มีหอคอย 100 ชั้น หน้า Lobby สำหรับเตรียมทีมและเสบียง ตายถาวร และบันทึกความคืบหน้า">
+<title>SRPG Tower</title>
+<link rel="stylesheet" href="css/main.css?v=1.1.1" />
+</head>
+<body>
+
+<!-- ===== หน้าเมนูหลัก ===== -->
+<div id="menu" class="screen">
+  <h1>SRPG Tower</h1>
+  <p class="sub">หอคอย 100 ชั้น · ตายถาวร · ไม่มีการสุ่มหน่วย</p>
+  <button id="newBtn">เริ่มเกมใหม่</button>
+  <button id="continueBtn">เล่นต่อ</button>
+  <button id="howBtn" class="ghost">วิธีเล่น</button>
+  <div id="how" class="panel" style="display:none">
+    ลงหอคอยทีละชั้น ในการรบให้แตะหน่วยสีฟ้าเพื่อเลือก แตะช่องสีฟ้าเพื่อเดิน แล้วแตะศัตรูในระยะเพื่อโจมตี
+    แตะตัวเองเพื่อรอ เมื่อผ่านชั้นจะได้ทองและเสบียง กลับมาเตรียมตัวที่ Lobby ได้<br>
+    หน่วยที่ตายจะหายไปถาวรและไปอยู่ในหน้าอนุสรณ์
+  </div>
+  <p id="menuMsg" class="msg"></p>
+</div>
+
+<!-- ===== หน้า Lobby ===== -->
+<div id="lobby" class="screen">
+  <div class="head"><span id="floorLbl"></span><span id="resLbl"></span></div>
+  <p id="lobbyMsg" class="msg"></p>
+  <div id="lobbyArt">
+    <button class="hotspot" id="deployBtn" aria-label="กระดานไม้ เลือกด่าน" style="left:66%;top:26%;width:24%;height:12%"></button>
+    <button class="hotspot" id="armoryBtn" aria-label="บันได ไปคลังเก็บของ" style="left:53%;top:0%;width:19%;height:16%"></button>
+    <button class="hotspot" id="hsShop" aria-label="เคาน์เตอร์ ร้านค้าและเสบียง" style="left:6%;top:25%;width:39%;height:19%"></button>
+    <button class="hotspot" id="menuBtn" aria-label="ประตูออก กลับเมนู" style="left:39%;top:90%;width:22%;height:10%"></button>
+  </div>
+  <div id="navbar">
+    <button class="nav-btn" id="navChar" aria-label="หน่วยทั้งหมด" style="left:2.75%"></button>
+    <button class="nav-btn" id="navDeploy" aria-label="ลงชั้น" style="left:22.1%"></button>
+    <button class="nav-btn" id="navMenu" aria-label="กลับเมนู" style="left:41.4%"></button>
+    <button class="nav-btn" id="navShop" aria-label="ร้านค้าและเสบียง" style="left:60.7%"></button>
+    <button class="nav-btn" id="navMem" aria-label="อนุสรณ์" style="left:79.8%"></button>
+  </div>
+  <div class="row">
+    <button id="memBtn" class="ghost">อนุสรณ์</button>
+    <button id="menuBtn" class="ghost">กลับเมนู</button>
+  </div>
+  <h3>หน่วยทั้งหมด</h3>
+  <div id="rosterList"></div>
+</div>
+
+<!-- ===== ร้านค้าและเสบียง (เคาน์เตอร์ในล็อบบี้) ===== -->
+<div id="roster" class="screen">
+  <h2>หน่วยทั้งหมด</h2>
+  <div id="rosterScreenList"></div>
+  <button id="rosterBack" class="ghost">ย้อนกลับ</button>
+</div>
+<div id="itemModal" class="modal">
+  <div class="modal-box">
+    <div id="miTitle">รายละเอียดไอเทม</div>
+    <div id="miIcon"></div>
+    <h3 id="miName"></h3>
+    <p id="miDesc"></p>
+    <button id="miUse">ใช้</button>
+    <div id="miNote"></div>
+    
+  </div>
+</div>
+<div id="sectModal" class="modal"><div class="sect-pop"><h3>เลือกสำนัก</h3><div id="sectChoices" class="tgt-list"></div></div></div>
+<div id="atkModal" class="modal"><div class="atk-box"><div class="atk-cards"><div class="atk-card me"><div class="atk-side" id="atkMeSide"></div><div class="atk-hp" id="atkMeHp"></div><div class="atk-sub" id="atkMeSub"></div><div class="atk-line" id="atkMeDmg"></div><div class="atk-line" id="atkMeHit"></div><div class="atk-line" id="atkMeCrit"></div></div><div class="atk-card foe"><div class="atk-side" id="atkFoeSide"></div><div class="atk-hp" id="atkFoeHp"></div><div class="atk-sub" id="atkFoeSub"></div><div class="atk-line" id="atkFoeDmg"></div><div class="atk-line" id="atkFoeHit"></div><div class="atk-line" id="atkFoeCrit"></div></div></div><div class="atk-result"><div class="atk-rt">ผลลัพธ์ที่คาดการณ์</div><b id="atkVerdict"></b><small>คิดจากค่าจริงตอนนี้ ผลจริงขึ้นกับการสุ่มโดนและคริติคอล</small></div><div class="atk-btns"><button id="atkOk">ยืนยันโจมตี</button><button id="atkNo">ยกเลิก</button></div></div></div>
+<div id="batItem" class="modal"><div class="sect-pop bat-pop"><h3>สิ่งของ</h3><div id="batItemList" class="tgt-list"></div></div></div>
+<div id="confirmModal" class="modal">
+  <div class="confirm-box">
+    <div id="confirmText"></div>
+    <button id="confirmNo">ยกเลิก</button>
+    <button id="confirmYes">ตกลง</button>
+  </div>
+</div>
+<div id="unitDetail" class="screen">
+</div>
+<div id="armory" class="screen">
+  <div class="tabs"><button class="tab active" id="tabUse">ของใช้</button><button class="tab" id="tabBook">สมุดวิชา</button><button class="tab" id="tabKey">ของสำคัญ</button></div>
+  
+  <div class="grid" id="storeGrid"></div>
+</div>
+<div id="shop" class="screen">
+  <h2>ร้านค้าและเสบียง</h2>
+  <p class="sub">ซื้อเสบียงด้วยทอง หรือใช้เสบียงรักษาทั้งทีม</p>
+  <div class="grid" id="shopGrid">
+  <button id="buyBtn" class="slot"><span class="icon">🎒</span><span class="nm">เสบียง</span><span class="pr">50 ทอง</span></button>
+  <button id="healBtn" class="slot"><span class="icon">✚</span><span class="nm">รักษาทีม</span><span class="pr">ใช้ 1 เสบียง</span></button>
+  </div>
+</div>
+  
+</div>
+
+<!-- ===== หน้าสำนัก ===== -->
+<div id="sect" class="screen">
+    <div class="sect-top"><img class="sect-header" src="assets/sprites/sprite_041.webp" alt="สำนักใหญ่"><img class="sect-wheel" src="assets/sprites/sprite_042.webp" alt="วงจรสายวิชา"></div>
+  <div id="sectList"></div>
+</div>
+
+<!-- ===== หน้าเลือกทีม ===== -->
+<div id="team" class="screen">
+  <div class="map-wrap"><img class="map-img" src="assets/sprites/sprite_043.webp" alt="แผนที่หอคอย">
+    <button class="node" style="left:65.38%;top:24.73%" aria-label="ด่านรบ"></button>
+    <button class="node" style="left:49.68%;top:32.56%" aria-label="ด่านรบ"></button>
+    <button class="node" style="left:35.88%;top:40.81%" aria-label="ด่านรบ"></button>
+    <button class="node" style="left:64.94%;top:41.23%" aria-label="ด่านรบ"></button>
+    <button class="node" style="left:49.68%;top:47.79%" aria-label="ด่านรบ"></button>
+    <button class="node" style="left:30.2%;top:54.24%" aria-label="ด่านรบ"></button>
+    <button class="node" style="left:14.84%;top:62.7%" aria-label="ด่านรบ"></button>
+    <button class="node" style="left:47.01%;top:62.48%" aria-label="ด่านรบ"></button>
+    <button class="node" style="left:82.19%;top:63.54%" aria-label="ด่านรบ"></button>
+    <button class="node" style="left:35.88%;top:81.31%" aria-label="ด่านรบ"></button>
+    <button class="node" style="left:49.68%;top:92.83%" aria-label="ด่านรบ"></button>
+  </div>
+</div>
+
+<!-- ===== หน้าอนุสรณ์ ===== -->
+<div id="memorial" class="screen">
+  <h2>อนุสรณ์</h2>
+  <p class="sub">หน่วยที่ล้มลงถาวร</p>
+  <div id="memList"></div>
+  <button id="memBack" class="ghost">ย้อนกลับ</button>
+</div>
+
+<!-- ===== หน้าต่อสู้ ===== -->
+<div id="battle" class="screen">
+  <div id="hud">
+    <span id="hudFloor"></span>
+    <span id="turn"></span>
+    <button id="endTurn" title="จบเทิร์น">⏩</button>
+  </div>
+  <canvas id="c"></canvas>
+  <div id="bpanel">
+    <div id="unitCard"></div>
+    <div id="info"></div>
+    <div id="actRow">
+      <button id="endTurn2"><span class="ai">🔄</span><span>จบเทิร์น</span></button>
+      <div id="actMenu" class="act-menu">
+        <button data-act="item"><span class="ai">🎒</span><span>ไอเทม</span></button>
+        <button data-act="guard"><span class="ai">🛡️</span><span>ป้องกัน</span></button>
+        <button data-act="skill"><span class="ai">🐉</span><span>วิชา</span></button>
+        <button data-act="attack"><span class="ai">⚔️</span><span>โจมตี</span></button>
+        <button data-act="wait"><span class="ai">⏳</span><span>รอ</span></button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- โหลดโมดูลย่อยตามลำดับการพึ่งพา (รองรับทั้งเปิดผ่าน file:// และ local server) -->
+<script src="js/data/constants.js?v=1.0.7"></script>
+<script src="js/core/sfx.js?v=2.0.0"></script>
+<script src="js/core/state.js?v=1.0.1"></script>
+<script src="js/core/sprite-reader.js?v=1.0.9"></script>
+<script src="js/battle/battle.js?v=1.0.1"></script>
+<script src="js/battle/map-cam.js?v=1.0.0"></script>
+<script src="js/battle/combat.js?v=1.0.1"></script>
+<script src="js/battle/ai.js?v=1.0.1"></script>
+<script src="js/battle/render.js?v=1.0.4"></script>
+<script src="js/battle/levelup.js?v=1.0.2"></script>
+<script src="js/ui/menu-lobby.js?v=1.0.1"></script>
+<script src="js/ui/battle-ui.js?v=1.0.1"></script>
+<script src="js/ui/shop-inventory.js?v=1.0.4"></script>
+<script src="js/ui/roster-detail.js?v=1.1.1"></script>
+<script src="js/main.js?v=1.0.4"></script>
+</body>
+</html>
