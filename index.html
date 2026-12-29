@@ -8,7 +8,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="claude:search" content="เกมวางแผนแนวเทิร์นเบสแบบ Fire Emblem บนมือถือ มีหอคอย 100 ชั้น หน้า Lobby สำหรับเตรียมทีมและเสบียง ตายถาวร และบันทึกความคืบหน้า">
 <title>SRPG Tower</title>
-<link rel="stylesheet" href="css/main.css?v=1.2.1" />
+<link rel="stylesheet" href="css/main.css?v=1.2.2" />
 </head>
 <body>
 
@@ -35,21 +35,15 @@
     <div class="hud-pill"><span id="teamHpLbl"></span></div>
   </div>
   <p id="lobbyMsg" class="msg"></p>
-  <div id="lobbyArt">
-    <button class="hotspot" id="deployBtn" aria-label="กระดานไม้ แผนที่ยุทธภพ" style="left:66%;top:26%;width:24%;height:12%"><span class="hs-tag">แผนที่ยุทธภพ</span></button>
-    <button class="hotspot" id="armoryBtn" aria-label="บันได ไปคลังเก็บของ" style="left:53%;top:0%;width:19%;height:16%"><span class="hs-tag">คลังยุทธภัณฑ์</span></button>
-    <button class="hotspot" id="hsShop" aria-label="เคาน์เตอร์ ร้านค้าและเสบียง" style="left:6%;top:25%;width:39%;height:19%"><span class="hs-tag">ร้านเสบียง</span></button>
-    <button class="hotspot" id="hsDoor" aria-label="ประตูออก กลับเมนู" style="left:39%;top:90%;width:22%;height:10%"></button>
-  </div>
+  <div id="lobbyArt"></div>
   <div id="lobbyDock">
-    <button id="quickDeployBtn" class="dock-primary">🗺️ ออกท่องยุทธภพ · ด่าน 1</button>
     <div class="dock-row">
       <button id="quickHealBtn" class="dock-btn">✚ รักษาทีม (1 เสบียง)</button>
       <button id="quickShopBtn" class="dock-btn">🏪 ร้านเสบียง</button>
     </div>
     <div class="dock-row">
-      <button id="quickSectBtn" class="dock-btn dock-sub">🏯 สิบสำนักใหญ่</button>
-      <button id="quickMenuBtn" class="dock-btn dock-sub">🚪 หน้าเมนูหลัก</button>
+      <button id="quickSectBtn" class="dock-btn">🏯 สิบสำนักใหญ่</button>
+      <button id="quickMenuBtn" class="dock-btn">🚪 หน้าเมนูหลัก</button>
     </div>
   </div>
   <div id="navbar">

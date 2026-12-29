@@ -60,7 +60,7 @@ body.menu-on .screen { bottom: 0; }
 html, body { overscroll-behavior: none; }
 #menu, #lobby { overflow: hidden; overscroll-behavior: none; touch-action: none; }
 #lobby { padding: 0; }
-#lobbyArt { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; margin: 0; border-radius: 0; overflow: hidden; background: #2a2a3a var(--img-1ed81f7f96bc3d42019cf1c563e30313) center / cover no-repeat; }
+#lobbyArt { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; margin: 0; border-radius: 0; overflow: hidden; background: #211f1d var(--img-1ed81f7f96bc3d42019cf1c563e30313) center / contain no-repeat; }
 #navbar { position: fixed; left: 0; right: 0; bottom: 0; width: 100vw; max-width: none; margin: 0; z-index: 5; }
 /* พื้นหลังกระดาษหน้าตัวละคร จัดทีม เมนู คลัง อนุสรณ์ ร้านค้า */
 #menu, #team, #roster, #shop, #memorial, #armory {
@@ -377,12 +377,12 @@ button, input, select, textarea { font-family: inherit; }
 #lobbyHud {
   position: absolute;
   top: calc(8px + env(safe-area-inset-top, 0px));
-  left: 10px;
-  right: 10px;
+  left: 8px;
+  right: 8px;
   z-index: 3;
   display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
+  flex-wrap: nowrap;
+  gap: 4px;
   justify-content: space-between;
   align-items: center;
   pointer-events: none;
@@ -391,22 +391,24 @@ button, input, select, textarea { font-family: inherit; }
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  background: url("../assets/sprites/lobby_hud_pill.webp") center / 100% 100% no-repeat;
-  border: none;
-  border-radius: 0;
-  padding: 6px 13px;
-  min-height: 28px;
-  font-size: 12.5px;
+  border-style: solid;
+  border-color: transparent;
+  border-width: 7px 12px;
+  border-image: url("../assets/sprites/lobby_hud_pill.webp") 14 26 fill / 7px 12px stretch;
+  background: none;
+  padding: 0 2px;
+  min-height: 20px;
+  font-size: 12px;
   color: #fff0cc;
   text-shadow: 0 1px 2px #1a0d05, 0 0 3px #1a0d05;
-  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, .55));
+  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, .55));
   white-space: nowrap;
 }
 #lobbyMsg {
   position: absolute;
-  top: calc(50px + env(safe-area-inset-top, 0px));
-  left: 12px;
-  right: 12px;
+  top: calc(48px + env(safe-area-inset-top, 0px));
+  left: 16px;
+  right: 16px;
   z-index: 3;
   margin: 0;
   min-height: 0;
@@ -417,10 +419,12 @@ button, input, select, textarea { font-family: inherit; }
   pointer-events: none;
 }
 #lobbyMsg:not(:empty) {
-  background: url("../assets/sprites/lobby_hud_pill.webp") center / 100% 100% no-repeat;
-  border: none;
-  border-radius: 0;
-  padding: 7px 16px;
+  border-style: solid;
+  border-color: transparent;
+  border-width: 8px 14px;
+  border-image: url("../assets/sprites/lobby_hud_pill.webp") 14 26 fill / 8px 14px stretch;
+  background: none;
+  padding: 1px 6px;
   filter: drop-shadow(0 2px 5px rgba(0, 0, 0, .6));
 }
 #lobbyDock {
@@ -432,24 +436,24 @@ button, input, select, textarea { font-family: inherit; }
   display: flex;
   flex-direction: column;
   gap: 6px;
-  padding: 15px 15px 16px;
-  background: url("../assets/sprites/lobby_dock_frame.webp") center / 100% 100% no-repeat;
-  border: none;
-  border-radius: 0;
+  padding: 0;
+  border-style: solid;
+  border-color: transparent;
+  border-width: 14px;
+  border-image: url("../assets/sprites/lobby_dock_frame.webp") 52 fill / 14px stretch;
+  background: none;
   filter: drop-shadow(0 4px 12px rgba(0, 0, 0, .75));
 }
 #lobbyDock button {
   margin: 0;
   max-width: none;
   min-height: 44px;
-  padding: 8px 12px;
-  border: none;
-  border-radius: 0;
+  padding: 0 4px;
   font-family: 'Itim', sans-serif;
-  font-size: 15px;
+  font-size: 14px;
   color: #fff3d6;
   text-shadow: 0 1px 2px #1a0d05, 0 0 3px rgba(0, 0, 0, .7);
-  background-color: transparent;
+  background: none;
   transition: transform .08s ease, filter .12s ease;
 }
 #lobbyDock button:active:not(:disabled) {
@@ -461,31 +465,23 @@ button, input, select, textarea { font-family: inherit; }
   opacity: 0.72;
   filter: grayscale(0.45) brightness(0.75);
 }
-#lobbyDock .dock-primary {
-  width: 100%;
-  min-height: 50px;
-  font-size: 17px;
-  font-weight: bold;
-  background: url("../assets/sprites/lobby_btn_primary.webp") center / 100% 100% no-repeat;
-  border: none;
-  color: #fff6dc;
-  text-shadow: 0 1px 2px #2a0707, 0 0 4px rgba(0, 0, 0, .75);
-}
 #lobbyDock .dock-row {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 6px;
 }
 #lobbyDock .dock-btn {
-  background: url("../assets/sprites/lobby_btn_wood.webp") center / 100% 100% no-repeat;
-  border: none;
-  font-size: 14px;
-  color: #fff3d6;
-}
-#lobbyDock .dock-btn.dock-sub {
-  background: url("../assets/sprites/lobby_btn_wood.webp") center / 100% 100% no-repeat;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-style: solid;
+  border-color: transparent;
+  border-width: 10px;
+  border-image: url("../assets/sprites/lobby_btn_wood.webp") 32 fill / 10px stretch;
+  background: none;
   font-size: 13.5px;
   color: #fff3d6;
+  white-space: nowrap;
 }
 
 /* ปุ่มสลับด่วนในหน้าร้านค้าและคลังของ */

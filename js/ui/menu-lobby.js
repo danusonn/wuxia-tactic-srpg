@@ -28,7 +28,7 @@ document.getElementById('continueBtn').onclick = () => {
   save = loadSave();
   if (!save) { if (typeof SFX !== 'undefined') SFX.error(); return initMenu('ไม่พบข้อมูลที่บันทึกไว้'); }
   if (typeof SFX !== 'undefined') SFX.confirm();
-  showLobby(`เล่นต่อจากด่านที่ ${save.floor}`);
+  showLobby('');
 };
 
 document.getElementById('howBtn').onclick = () => {
@@ -106,8 +106,10 @@ function healTeamFromLobby() {
   showLobby('ใช้เสบียงรักษาทั้งทีมแล้ว');
 }
 
-document.getElementById('deployBtn').onclick = goDeploy;
-document.getElementById('quickDeployBtn').onclick = goDeploy;
+const deployBtnEl = document.getElementById('deployBtn');
+if (deployBtnEl) deployBtnEl.onclick = goDeploy;
+const quickDeployBtnEl = document.getElementById('quickDeployBtn');
+if (quickDeployBtnEl) quickDeployBtnEl.onclick = goDeploy;
 document.getElementById('quickHealBtn').onclick = healTeamFromLobby;
 document.getElementById('quickShopBtn').onclick = () => {
   if (typeof SFX !== 'undefined') SFX.menuOpen();
@@ -121,9 +123,11 @@ document.getElementById('quickSectBtn').onclick = () => {
 };
 document.getElementById('quickMenuBtn').onclick = () => { if (typeof SFX !== 'undefined') SFX.cancel(); initMenu(); };
 
-document.getElementById('healBtn').onclick = healTeamFromLobby;
+const healBtnEl = document.getElementById('healBtn');
+if (healBtnEl) healBtnEl.onclick = healTeamFromLobby;
 
-document.getElementById('buyBtn').onclick = () => {
+const buyBtnEl = document.getElementById('buyBtn');
+if (buyBtnEl) buyBtnEl.onclick = () => {
   if (save.gold < 50) { if (typeof SFX !== 'undefined') SFX.error(); return; }
   if (typeof SFX !== 'undefined') SFX.coin();
   save.gold -= 50;
@@ -132,14 +136,16 @@ document.getElementById('buyBtn').onclick = () => {
   showLobby('ซื้อเสบียงแล้ว 1 ชุด');
 };
 
-document.getElementById('armoryBtn').onclick = () => {
+const armoryBtnEl = document.getElementById('armoryBtn');
+if (armoryBtnEl) armoryBtnEl.onclick = () => {
   if (typeof SFX !== 'undefined') SFX.menuOpen();
   show('armory');
   document.querySelectorAll('#armory .tab').forEach(t => t.classList.toggle('active', t.id === 'tabUse'));
   if (typeof renderStore === 'function') renderStore('use');
 };
 
-document.getElementById('memBtn').onclick = () => { if (typeof SFX !== 'undefined') SFX.menuOpen(); showMemorial(); };
+const memBtnEl = document.getElementById('memBtn');
+if (memBtnEl) memBtnEl.onclick = () => { if (typeof SFX !== 'undefined') SFX.menuOpen(); showMemorial(); };
 const hsDoor = document.getElementById('hsDoor');
 if (hsDoor) hsDoor.onclick = () => { if (typeof SFX !== 'undefined') SFX.cancel(); initMenu(); };
 
@@ -217,7 +223,8 @@ function showMemorial() {
 document.getElementById('memBack').onclick = () => { if (typeof SFX !== 'undefined') SFX.cancel(); showLobby(); };
 
 // ปุ่มบนรูป: เคาน์เตอร์เปิดหน้าร้านค้า และ ย้อนกลับจากร้านค้า
-document.getElementById('hsShop').onclick = () => { if (typeof SFX !== 'undefined') SFX.menuOpen(); show('shop'); };
+const hsShopEl = document.getElementById('hsShop');
+if (hsShopEl) hsShopEl.onclick = () => { if (typeof SFX !== 'undefined') SFX.menuOpen(); show('shop'); };
 
 
 // ปุ่ม navbar
